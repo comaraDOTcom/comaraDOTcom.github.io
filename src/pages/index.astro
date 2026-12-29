@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { isoDate, hasRounds } from '../data/site';
+
+const posts = (await getCollection('writing', (p) => !p.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
+---
+<Base>
+  <p class="lede">
+    I'm Conor, a solutions engineer at <a href="https://omni.co">Omni</a>, working across APAC.
+    I write about <a href="/writing">data work and training</a>, keep a record
+    of <a href="/work">what I've worked on</a>, and
+    play {hasRounds ? <a href="/golf">golf</a> : 'golf'}.
+  </p>
+
+  <section class="stack">
+    <h2 class="label">Writing</h2>
+    <ul class="list">
+      {posts.map((p) => (
+        <li>
+          <a href={`/writing/${p.id}`}>{p.data.title}</a>
+          <time datetime={isoDate(p.data.date)}>{isoDate(p.data.date)}</time>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <p class="muted">
+    See what I'm focused on <a href="/now">now</a>, or read more <a href="/about">about me</a>.
+  </p>
+</Base>

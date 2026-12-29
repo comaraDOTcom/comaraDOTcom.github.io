@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import rounds from '../data/rounds.json';
+
+type Round = { date: string; course: string; par: number; score: number; note?: string };
+const sorted = (rounds as Round[]).slice().sort((a, b) => b.date.localeCompare(a.date));
+const toPar = (r: Round) => { const d = r.score - r.par; return d === 0 ? 'E' : d > 0 ? `+${d}` : `${d}`; };
+---
+<Base title="Golf" description="Rounds played and golf projects.">
+  <h1>Golf</h1>
+  {sorted.length === 0 ? (
+    <p class="muted">No rounds logged yet.</p>
+  ) : (
+    <div class="scroll">
+      <table class="card">
+        <thead>
+          <tr><th>Date</th><th>Course</th><th class="n">Par</th><th class="n">Score</th><th class="n">To par</th></tr>
+        </thead>
+        <tbody>
+          {sorted.map((r) => (
+            <tr>
+              <td>{r.date}</td>
+              <td>{r.course}{r.note && <span> · {r.note}</span>}</td>
+              <td class="n">{r.par}</td>
+              <td class="n">{r.score}</td>
+              <td class="n">{toPar(r)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</Base>

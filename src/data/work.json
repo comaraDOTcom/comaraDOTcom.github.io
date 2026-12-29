@@ -1,0 +1,32 @@
+[
+  {
+    "year": 2023,
+    "title": "Re-evaluating my relationship with fear",
+    "type": "essay",
+    "url": "/writing/re-evaluating-my-relationship-with-fear"
+  },
+  {
+    "year": null,
+    "title": "Omni: Solutions Engineer (Lead), EMEA then APAC",
+    "type": "job",
+    "url": "https://omni.co"
+  },
+  {
+    "year": 2025,
+    "title": "Manage changes with Omni's software development lifecycle controls",
+    "type": "essay",
+    "url": "https://omni.co/blog/managing-changes-with-omnis-sdlc-controls"
+  },
+  {
+    "year": 2026,
+    "title": "Aussie Citizenship Quiz: test prep with embedded Omni analytics",
+    "type": "build",
+    "url": "https://australian-citizenship-quiz.vercel.app"
+  },
+  {
+    "year": 2026,
+    "title": "Better Than Most: strokes gained for club golfers",
+    "type": "build",
+    "url": "https://github.com/comaraDOTcom/strokes-gained"
+  }
+]

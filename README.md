@@ -1,41 +1,35 @@
-# Website
+# conoromara site
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+Personal site, built with [Astro](https://astro.build) and hosted on GitHub Pages.
 
-### Installation
+## Run it on your computer
 
-```
-$ yarn
-```
+You need [Node.js](https://nodejs.org) 22 or newer.
 
-### Local Development
-
-```
-$ yarn start
+```bash
+npm install
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
-
-### Build
-
-```
-$ yarn build
+```bash
+npm run dev
 ```
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
+Then open http://localhost:4321. The page reloads as you edit.
 
-### Deployment
+## Where things live
 
-Using SSH:
+| To change | Edit |
+|---|---|
+| An essay | A Markdown file in `src/content/writing/` |
+| A short note | A Markdown file in `src/content/notes/` (see the README there) |
+| The Work scorecard | `src/data/work.json` |
+| Golf rounds | `src/data/rounds.json` |
+| Home, About, Now | `src/pages/index.astro`, `about.astro`, `now.astro` |
+| Name, links, 1,000-day start date | `src/data/site.ts` |
+| Colours and type | `src/styles/global.css` |
 
-```
-$ USE_SSH=true yarn deploy
-```
+Notes, Golf and 1,000 days appear in the menu once they have content.
 
-Not using SSH:
+## Publishing
 
-```
-$ GIT_USER=<Your GitHub username> yarn deploy
-```
-
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+Pushing to `master` builds the site and deploys it through `.github/workflows/deploy.yml`.

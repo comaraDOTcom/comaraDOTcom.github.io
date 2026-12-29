@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, longDate } from '../data/site';
+
+const DAY = 86_400_000;
+const start = site.planStart ? new Date(site.planStart + 'T00:00:00Z') : null;
+const end = start ? new Date(start.valueOf() + 999 * DAY) : null;
+---
+<Base title="1,000 days" description="A 1,000-day plan, counted in public.">
+  <h1>1,000 days</h1>
+  {start && end ? (
+    <div class="stack">
+      <p class="big" id="day" data-start={start.toISOString()}>Day –</p>
+      <p class="muted">Started {longDate(start)}. Day 1,000 is {longDate(end)}.</p>
+    </div>
+  ) : (
+    <p class="muted">The plan hasn't started yet.</p>
+  )}
+  <script>
+    const el = document.getElementById('day');
+    if (el?.dataset.start) {
+      const days = Math.floor((Date.now() - Date.parse(el.dataset.start)) / 86_400_000) + 1;
+      el.textContent = days < 1 ? 'Starts soon' : days > 1000 ? 'Day 1,000 reached' : `Day ${days.toLocaleString('en-GB')} of 1,000`;
+    }
+  </script>
+</Base>

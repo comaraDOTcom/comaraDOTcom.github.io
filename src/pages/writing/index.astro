@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { isoDate } from '../../data/site';
+
+const posts = (await getCollection('writing', (p) => !p.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const favourites = posts.filter((p) => p.data.favourite);
+---
+<Base title="Writing" description="Essays on data work, training and life.">
+  <h1>Writing</h1>
+
+  {favourites.length > 0 && (
+    <section class="stack">
+      <h2 class="label">Favourites</h2>
+      <ul class="list">
+        {favourites.map((p) => (
+          <li>
+            <a href={`/writing/${p.id}`}>{p.data.title}</a>
+            <time datetime={isoDate(p.data.date)}>{isoDate(p.data.date)}</time>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="stack">
+    {favourites.length > 0 && <h2 class="label">Everything</h2>}
+    <ul class="list">
+      {posts.map((p) => (
+        <li>
+          <span>
+            <a href={`/writing/${p.id}`}>{p.data.title}</a>
+            {p.data.description && <span class="desc">{p.data.description}</span>}
+          </span>
+          <time datetime={isoDate(p.data.date)}>{isoDate(p.data.date)}</time>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

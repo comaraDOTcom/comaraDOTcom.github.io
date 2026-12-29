@@ -1,0 +1,27 @@
+---
+import work from '../data/work.json';
+
+// A scorecard has nine holes a side. Unplayed holes stay blank.
+const holes = Math.max(9, Math.ceil(work.length / 9) * 9);
+const blanks = Array.from({ length: holes - work.length }, (_, i) => work.length + i + 1);
+---
+<div class="scroll">
+  <table class="card">
+    <thead>
+      <tr><th class="n">Hole</th><th class="n">Year</th><th>Work</th><th>Type</th></tr>
+    </thead>
+    <tbody>
+      {work.map((w, i) => (
+        <tr>
+          <td class="n">{i + 1}</td>
+          <td class="n">{w.year ?? ''}</td>
+          <td>{w.url ? <a href={w.url}>{w.title}</a> : w.title}</td>
+          <td>{w.type}</td>
+        </tr>
+      ))}
+      {blanks.map((h) => (
+        <tr class="blank"><td class="n">{h}</td><td></td><td></td><td></td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>

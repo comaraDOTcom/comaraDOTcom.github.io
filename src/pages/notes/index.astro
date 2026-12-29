@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { isoDate } from '../../data/site';
+
+const notes = (await getCollection('notes')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const rendered = await Promise.all(notes.map(async (n) => ({ n, Content: (await render(n)).Content })));
+---
+<Base title="Notes" description="Short dated notes.">
+  <h1>Notes</h1>
+  {rendered.length === 0 && <p class="muted">No notes yet.</p>}
+  {rendered.map(({ n, Content }) => (
+    <article class="stack" id={n.id} style="gap:0.5rem">
+      <p class="date"><time datetime={isoDate(n.data.date)}>{isoDate(n.data.date)}</time></p>
+      <h2>{n.data.title}</h2>
+      <div class="prose"><Content /></div>
+    </article>
+  ))}
+</Base>

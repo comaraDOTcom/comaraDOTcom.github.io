@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
+import { site } from '../data/site';
+---
+<Base title="About">
+  <h1>About</h1>
+  <Image class="portrait" src={portrait} alt="Conor standing on a grassy bank beside a bay" widths={[640, 1280]} sizes="(max-width: 680px) 100vw, 640px" />
+
+  <section class="stack">
+    <h2 class="label">Some things about me</h2>
+    <ul class="bullets">
+      <li>I'm a lead solutions engineer at <a href="https://omni.co">Omni</a>, a business intelligence and analytics company.</li>
+      <li>I was Omni's second hire in EMEA and the first to move to APAC, where I now work with customers across the region.</li>
+      <li>I run. Chasing a 10K time taught me <a href="/writing/re-evaluating-my-relationship-with-fear">a few things about fear</a>.</li>
+      <li>I play golf and like building things around it.</li>
+      <li>I write to get things out of my head. Some of it ends up <a href="/writing">here</a>.</li>
+    </ul>
+  </section>
+
+  <section class="stack">
+    <h2 class="label">Elsewhere</h2>
+    <ul class="bullets">
+      {site.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </section>
+</Base>
